@@ -1,5 +1,23 @@
 TRENINGSDAGBOK – FORTSETT PÅ MAC MINI
 
+SISTE TILKOBLINGSSTATUS
+
+Mac mini er nå tilgjengelig fra Linux over SSH som
+frank@frank-sin-mac-mini.local. En lokal Git-klone finnes allerede på Mac:
+    /Users/frank/Developer/treningsdagbok
+Klona har prosjektavgrenset SSH-tilgang til Git-lageret på Raspberry Pi.
+Ingen private nøkler er lagt i prosjektet. Bruk den eksisterende klona.
+
+Mac-en kjører arm64 og macOS 27.2.1. Ved kontrollen var bare Command Line
+Tools installert, og Xcode var ikke installert. Xcodes App Store-side er
+åpnet slik at brukeren kan installere og fullføre førstegangsoppsettet.
+Ikke anta at dette er fullført uten å kontrollere det.
+
+68 Python-tester besto også på Mac. macOS plutil godkjente Info.plist og
+project.pbxproj. Swift 6.4.2 fra Command Line Tools har kontrollert syntaksen i alle fem
+Swift-filene, og typekontroll av Workout.swift + DiaryStore.swift besto
+med Swift 5-språkmodus. Dette er ikke et fullstendig iOS-/SwiftUI-bygg.
+
 Prosjektet ble startet på Fedora i /home/frank/Dokumenter/Trening.
 Brukeren ønsker nå Raspberry Pi 4 som felles Git-plass og å fortsette
 utviklingen på Mac mini. iPhone-appen skal være en vanlig lokal app,

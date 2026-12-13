@@ -77,6 +77,15 @@ avinstallerer appen eller gjør store endringer.
 
 KONTROLLER BYGGET PÅ MAC
 
+Modell og lokal lagring kan testes med bare Apples Command Line Tools:
+
+    bash kontroller_modell_pa_mac.sh
+
+Denne kontrollen kompilerer Foundation/Combine-koden og tester validering,
+JSON, lokal lagring, backup, importkonflikter og gjenoppretting. Den bruker
+bare midlertidige testmapper og sletter dem etterpå. SwiftUI, delingsarket
+og selve iOS-appen krever fortsatt fullt Xcode og testing på en enhet.
+
 Åpne Terminal, gå til iphone-mappen og kjør:
 
     bash kontroller_pa_mac.sh
