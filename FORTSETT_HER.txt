@@ -1,0 +1,92 @@
+TRENINGSDAGBOK – FORTSETT PÅ MAC MINI
+
+Prosjektet ble startet på Fedora i /home/frank/Dokumenter/Trening.
+Brukeren ønsker nå Raspberry Pi 4 som felles Git-plass og å fortsette
+utviklingen på Mac mini. iPhone-appen skal være en vanlig lokal app,
+fungere offline og dele/importere øktfiler via KDE Connect. Ingen egen
+HTTPS-tjener eller skylagring er nødvendig for dette opplegget.
+
+FELLES PROSJEKTPLASS
+
+Raspberry Pi: frank@raspi4.local
+Git-repositorium: /home/frank/prosjekter/treningsdagbok.git
+Arbeidskopi på Pi: /home/frank/prosjekter/treningsdagbok
+
+Hent en lokal arbeidskopi på Mac; åpne Xcode fra den lokale kopien:
+
+    git clone frank@raspi4.local:prosjekter/treningsdagbok.git
+    cd treningsdagbok
+    open iphone/Treningsdagbok.xcodeproj
+
+Åpne også denne prosjektmappen i Codex på Mac og be den lese denne filen.
+Endringer deles med git add/commit/push. Andre arbeidskopier oppdateres med
+git pull --ff-only før nytt arbeid. Unngå parallelle endringer i samme fil
+uten å hente og slå sammen dem. Xcode bygges lokalt på Mac, ikke på Pi.
+
+HVA SOM FINNES
+
+treningsdagbok.py er det lokale PC-/Mac-programmet og eneste programkilde
+som Startknapp.py installerer. Dagboka lagrer CSV i ~/Treningsdagbok/okter.csv.
+Den installerte Fedora-utgaven har allerede Svømming, valgfritt vær og
+temperatur, og åpner en faktisk nettleser hvis HTTP feilaktig er knyttet til
+VS Code. Gamle 19-kolonners CSV-filer leses fortsatt; nye har 21 kolonner.
+
+Arbeidskopien har nå også JSON-import/-eksport for iPhone. Filer velges
+eksplisitt under «CSV-fil» → «Filer og iPhone». Nye økter beholder UUID,
+identiske økter hoppes over, og endringer av samme ID krever at brukeren
+aktivt velger telefonversjonen etter forhåndsvisning. Filimporten er
+manuell, ikke automatisk bakgrunnssynk. En økt som slettes på én enhet,
+slettes ikke på den andre. Ikke kopier hele CSV-filer over hverandre.
+
+Utvekslingsformatet er UTF-8 JSON:
+    {"format":"treningsdagbok.iphone","versjon":1,"rader":[...]}
+Hver rad har de flate feltene fra KOLONNER i Python og en stabil UUID som id.
+Swift utelater tid og intensitet fordi disse beregnes fra intensitetsminutter.
+Python aksepterer både med og uten disse beregnede feltene. Vær heter vaer,
+temperatur heter temperatur; temperatur kan være negativ eller 0.
+
+iphone/ inneholder et selvstendig Xcode-prosjekt, fem Swift-filer, ikon,
+Info.plist, byggekontrollskript og norsk installasjonsveiledning.
+Appen har ingen eksterne pakker eller egne nettverkskall. Data lagres
+lokalt i Documents med atomisk skriving og forrige versjon som backup.
+Ved korrupt fil blokkeres skriving, og gjenoppretting må velges eksplisitt.
+JSON deles som fil i iOS-delingsarket (KDE Connect eller Filer).
+
+VIKTIG STATUS FØR IPHONE-BRUK
+
+Swift og Xcode finnes ikke i Fedora-miljøet der dette ble skrevet.
+Prosjektstruktur, filreferanser, plist og ikon er kontrollert, men dette er
+IKKE et bekreftet vellykket iOS-bygg. Første jobb på Mac er derfor:
+
+    bash iphone/kontroller_pa_mac.sh
+
+Rett eventuelle kompilatorfeil og test i simulator, deretter på iPhonen.
+Velg egen Apple-konto/Team i Signing & Capabilities; feltet er med vilje tomt.
+Bruk Xcode som støtter telefonens iOS-versjon. iPhone 17 er ikke det samme
+som iOS 17; macOS- og Xcode-versjon på Mac mini er ennå ikke avklart.
+Se iphone/LES_MEG.txt for installasjon, Developer Mode og Personlig Team.
+
+Kontroller spesielt registrering av alle felter, 0 og minusgrader,
+gjenåpning etter lukking, databevaring ved skrivefeil, filimport begge veier,
+konflikter, duplikatimport og faktisk deling via KDE Connect på iPhone.
+
+LOKALE TESTER
+
+    python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+    node tests/test_frontend.js
+
+Python-testene bruker midlertidige mapper og simulerer nettleser/oppstart.
+Xcode-strukturtestene kompilerer ikke Swift. Node er bare nødvendig for
+JavaScript-testene, ikke for å bruke PC-programmet eller iPhone-appen.
+
+BRUKERDATA OG INSTALLASJON
+
+De ekte treningsdataene ligger fortsatt på Fedora i ~/Treningsdagbok.
+De er ikke med i Git eller prosjektflyttingen. Ingen private SSH-nøkler,
+Apple-kontoer eller signeringssertifikater skal legges i repositoriet.
+
+Den kjørende/installert Fedora-appen er ikke automatisk oppdatert med den
+nye mobilimporten. Når denne skal tas i bruk, kjør Startknapp.py på Fedora
+og start dagboka på nytt etter at brukeren har lagret åpne skjemaer.
+Ikke stopp en kjørende app uten å avklare ulagrede skjemaer med brukeren.
+Ikke skriv i ekte okter.csv for å teste. Bruk midlertidige testdata.

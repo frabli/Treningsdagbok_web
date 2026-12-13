@@ -1,0 +1,88 @@
+TRENINGSDAGBOK PÅ IPHONE OG IPAD
+
+Dette er en egen SwiftUI-app for iOS 17 eller nyere. Den lagrer økter lokalt
+på telefonen og trenger ikke at PC-programmet kjører. Appen har ingen egen
+nettskylagring, webtjener eller avhengighet av tilleggspakker.
+
+Prosjektet må bygges og signeres i Xcode på Mac. Kilde og prosjektstruktur er
+kontrollert på Linux, men appen er ikke kompilert eller kjørt på en iPhone her.
+Raspberry Pi kan brukes som felles plass for prosjektet/Git. Kopier eller klon
+prosjektet til en lokal mappe på Mac mini før du åpner det i Xcode. Pi bygger
+ikke iOS-appen, og det er enklere å holde Xcodes bygge-/brukerfiler på Mac.
+
+INSTALLER PÅ DIN TELEFON
+
+1. Kopier hele mappen «iphone» til Mac mini, med undermapper og alle filer.
+   Behold prosjektet også etter første installasjon, slik at du kan oppdatere.
+
+2. Installer Xcode og åpne det én gang for å fullføre oppsettet. Velg en
+   Xcode-utgave som støtter iOS-versjonen på telefonen din. Det gjelder også
+   iPhone 17. Mac mini kan trenge nyere macOS for å kjøre riktig Xcode.
+   Apples oppdaterte kravtabell:
+   https://developer.apple.com/xcode/system-requirements/
+
+3. Dobbeltklikk «Treningsdagbok.xcodeproj» inne i iphone-mappen.
+
+4. Åpne Xcode > Settings > Apple Accounts/Accounts og logg inn med Apple-kontoen
+   din. Velg prosjektet Treningsdagbok til venstre, velg deretter appen under
+   TARGETS og åpne «Signing & Capabilities».
+
+5. La «Automatically manage signing» være slått på. Velg din konto under
+   «Team» (ofte «Personal Team»). Team er med vilje tomt i prosjektet.
+   «Bundle Identifier» er no.frank.Treningsdagbok. Hvis Xcode sier at denne
+   identifikatoren er opptatt, velg din egen unike, for eksempel
+   no.frank.dittnavn.Treningsdagbok. Behold samme identifikator ved senere
+   oppdateringer, slik at du oppdaterer den eksisterende appen.
+
+6. Koble iPhone til Mac med kabel, lås opp telefonen og godkjenn «Stol på denne
+   maskinen» hvis du blir spurt. Velg telefonen som kjøremål øverst i Xcode.
+   Aktiver Utviklermodus/Developer Mode på telefonen hvis Xcode ber om det.
+   Følg telefonens veiviser og eventuelle spørsmål om omstart/godkjenning.
+
+7. Trykk Run (trekanten ▶) i Xcode. Xcode bygger og installerer appen.
+   Etter oppsett kan du åpne Treningsdagbok fra hjemskjermen uten Mac/PC.
+
+En gratis Personal Team-konto kan brukes til personlig testing. Apple krever
+at slike installasjoner fornyes; du kan måtte bygge og installere på nytt fra
+Xcode. Eksporter data før du sletter appen. Behold samme Team og Bundle
+Identifier når du oppdaterer. Apples kontoinformasjon:
+https://developer.apple.com/help/account/basics/about-your-developer-account
+
+Apples forklaring på kjøring og Developer Mode:
+https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices
+https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device
+
+FLYTT ØKTER MELLOM IPHONE OG PC
+
+Del/eksporter en JSON-kopi fra iPhone-appen. Delingsarket kan sende filen via
+KDE Connect når dette er satt opp og tilgjengelig på telefonen, eller du kan
+lagre filen i Filer og flytte den på en annen måte. Dette er filutveksling;
+dagboka synkroniseres ikke automatisk.
+
+På PC åpner du «CSV-fil», velger import og velger JSON-filen fra telefonen.
+Eksisterende identiske økter hoppes over. Hvis samme økt er endret på begge
+enheter, må du velge hvordan konflikten skal håndteres før data erstattes.
+PC-appen kan også eksportere en JSON-kopi som du velger med importfunksjonen
+inne i iPhone-appen. iPhone-versjonen bruker JSON for filutveksling; den åpner
+ikke PC-ens CSV-fil direkte.
+
+Eksporten har format «treningsdagbok.iphone», versjon 1 og listen «rader».
+Øktenes ID-er beholdes ved utveksling. Sletting på én enhet sletter ikke økta
+på den andre; slett på begge hvis en økt skal bort begge steder.
+
+Data ligger i appens Documents-mappe. Denne er tilgjengelig via Filer og
+Finder-fildeling. Bruk appens import for å hente inn en kopi; ikke rediger
+den aktive lagringsfilen mens appen er åpen. Lagre egne eksportkopier før du
+avinstallerer appen eller gjør store endringer.
+
+KONTROLLER BYGGET PÅ MAC
+
+Åpne Terminal, gå til iphone-mappen og kjør:
+
+    bash kontroller_pa_mac.sh
+
+Skriptet bygger for en generell iOS-simulator med installert Xcode/SDK og
+uten signering eller tilkoblet telefon. Det installerer ingen pakker og
+sender ingen filer. Vellykket bygg erstatter ikke testing på telefonen.
+Prøv spesielt registrering, redigering, gjenåpning etter at appen lukkes,
+vær/temperatur, deling/import og importkonflikter før vanlig bruk.
