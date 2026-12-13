@@ -18,6 +18,13 @@ project.pbxproj. Swift 6.4.2 fra Command Line Tools har kontrollert syntaksen i 
 Swift-filene, og typekontroll av Workout.swift + DiaryStore.swift besto
 med Swift 5-språkmodus. Dette er ikke et fullstendig iOS-/SwiftUI-bygg.
 
+Den native Foundation/Combine-modelltesten er også kompilert og kjørt på
+Mac mini med Command Line Tools:
+    bash iphone/kontroller_modell_pa_mac.sh
+Alle 56 kontroller besto: tall/dato/JSON, lagring og gjenåpning, backup og
+skrivefeil, valgte importkonflikter, korrupt fil og gjenoppretting. Testen
+brukte bare midlertidige mapper. Den tester ikke SwiftUI-grensesnittet.
+
 Prosjektet ble startet på Fedora i /home/frank/Dokumenter/Trening.
 Brukeren ønsker nå Raspberry Pi 4 som felles Git-plass og å fortsette
 utviklingen på Mac mini. iPhone-appen skal være en vanlig lokal app,
