@@ -1,6 +1,43 @@
 .hovedtittel {
-    color: rgb(8, 84, 8);
+    color: whitesmoke;
 }
-body {background-color: #e8e3d8;
-margin: 0;
-padding: 20px;}
+body {background-color: black;
+margin: 0 auto;
+padding: 20px;
+max-width: 600px;
+}
+
+.toppfelt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.appikon {
+    width: 56px;
+    height: 56px;
+}
+
+.ny-okt {
+    margin-top: 24px;
+    margin-right: auto;
+    padding: 10px 16px;
+    color: whitesmoke;
+    background-color: #f27006;
+
+}
+
+#okt-skjema label {
+    margin-top: 12px;
+    display: block;
+    color: whitesmoke;
+    margin-bottom: 8px;
+}
+
+#Totaltid {
+    color: whitesmoke;
+    display: inline-block;
+    border: 1px solid whitesmoke;
+    padding: 8px;
+
+}
