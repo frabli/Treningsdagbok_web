@@ -1,12 +1,19 @@
+/* Farge på hovedoverskriften. */
 .hovedtittel {
     color: whitesmoke;
 }
-body {background-color: black;
-margin: 0 auto;
-padding: 20px;
-max-width: 600px;
+
+
+/* Bakgrunn, bredde og luft rundt hele siden. */
+body {
+    background-color: black;
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 600px;
 }
 
+
+/* Ikonet og området med tittel og knapp ligger ved siden av hverandre. */
 .toppfelt {
     display: flex;
     align-items: flex-start;
@@ -18,15 +25,18 @@ max-width: 600px;
     height: 56px;
 }
 
+
+/* Utseendet på knappen «Ny økt». */
 .ny-okt {
     margin-top: 24px;
     margin-right: auto;
     padding: 10px 16px;
     color: whitesmoke;
     background-color: #f27006;
-
 }
 
+
+/* Forklaringstekstene til feltene får egne linjer og luft rundt seg. */
 #okt-skjema label {
     margin-top: 12px;
     display: block;
@@ -34,10 +44,17 @@ max-width: 600px;
     margin-bottom: 8px;
 }
 
+
+/* Visningen av totaltid. Beregningen skal kobles til i JavaScript senere. */
 #Totaltid {
     color: whitesmoke;
     display: inline-block;
     border: 1px solid whitesmoke;
     padding: 8px;
+}
 
+
+/* Overskriftene inni skjemadelene. */
+h3 {
+    color: whitesmoke;
 }

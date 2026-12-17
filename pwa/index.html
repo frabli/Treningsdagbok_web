@@ -5,7 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Tur og treningsdagboka</title>
 
+        <!-- CSS bestemmer utseendet. JavaScript-filene nedenfor bestemmer oppførselen. -->
         <link rel="stylesheet" href="style.css">
+
+        <!-- Datafunksjonen må lastes før app.js bruker den. defer venter til HTML er lest. -->
+        <script src="oktdata.js" defer></script>
         <script src="app.js" defer></script>
     </head>
 
@@ -20,114 +24,150 @@
             </div>
         </header>
 
-        <form id="okt-skjema">
+        <!-- Skjemaet vises av app.js når «Ny økt» klikkes. -->
+        <form id="okt-skjema" hidden>
+
             <!-- Øktinformasjon -->
-            <label for="Dato">Når var du i aktivitet?</label>
-            <input type="date" id="Dato">
 
-            <label for="Sted">Hvor var du i aktivitet</label>
-            <input type="text" id="Sted">
+            <div id="trinn-okt">
 
-            <label for="okt-nr">Økt nummer?</label>
-            <select name="okt-nr" id="okt-nr">
-                <option value="1">Økt 1</option>
-                <option value="2">Økt 2</option>
-                <option value="3">Økt 3</option>
-            </select>
+                <label for="Dato">Når var du i aktivitet?</label>
+                <input type="date" id="Dato">
 
-            <!-- Aktivitet -->
-            <label for="Aktivitet">Hva gjorde du?</label>
-            <select name="Aktivitet" id="Aktivitet">
-                <option value="1">Gange og tur</option>
-                <option value="2">Løping</option>
-                <option value="3">Sykling</option>
-                <option value="4">Roing og padling</option>
-                <option value="5">Ski</option>
-                <option value="6">Svømming</option>
-                <option value="7">Styrke</option>
-            </select>
+                <label for="Sted">Hvor var du i aktivitet</label>
+                <input type="text" id="Sted">
 
-            <label for="underaktivitet">Hvilken type?</label>
-            <select name="underaktivitet" id="underaktivitet">
-                <option value="1">Vei</option>
-                <option value="2">Terreng</option>
-                <option value="3">Ute</option>
-                <option value="4">Inne</option>
-                <option value="5">Klassisk</option>
-                <option value="6">Fristil</option>
-                <option value="7">Fjellvandring</option>
-                <option value="8">Topptur</option>
-                <option value="9">Rulleski</option>
-                <option value="10">Maksimal</option>
-                <option value="11">Hypertrofi</option>
-                <option value="12">Utholdende</option>
-                <option value="13">Funksjonell</option>
-            </select>
+                <label for="okt-nr">Økt nummer?</label>
+                <select name="okt-nr" id="okt-nr">
+                    <option value="1">Økt 1</option>
+                    <option value="2">Økt 2</option>
+                    <option value="3">Økt 3</option>
+                </select>
 
-            <!-- Intensitet og tid -->
-            <label for="Sone-1">Lett (minutter)</label>
-            <input type="number" name="Lett" id="Sone-1" min="0">
+                <!-- Aktivitet -->
+                <label for="Aktivitet">Hva gjorde du?</label>
+                <select name="Aktivitet" id="Aktivitet">
 
-            <label for="Sone-2">Lett-Moderat (minutter)</label>
-            <input type="number" name="Lett-Moderat" id="Sone-2" min="0">
+                    <option value="">Velg aktivitet</option>
 
-            <label for="Sone-3">Moderat (minutter)</label>
-            <input type="number" name="Moderat" id="Sone-3" min="0">
+                    <option value="1">Gange og tur</option>
+                    <option value="2">Løping</option>
+                    <option value="3">Sykling</option>
+                    <option value="4">Roing og padling</option>
+                    <option value="5">Ski</option>
+                    <option value="6">Svømming</option>
+                    <option value="7">Styrke</option>
+                </select>
 
-            <label for="Sone-4">Hardt(minutter)</label>
-            <input type="number" name="Hardt" id="Sone-4" min="0">
+                <!-- Underaktiviteter: app.js fyller valgene når en aktivitet velges. -->
 
-            <label for="Sone-5">Svært-Hardt(minutter)</label>
-            <input type="number" name="Svært-Hardt" id="Sone-5" min="0">
+                <div id="aktivitetsdetaljer" hidden>
 
-            <label for="Utenfor-intensitet">Anaerobt (minutter)</label>
-            <input type="number" name="Utenfor-intensitet" id="Utenfor-intensitet" min="0">
+                    <label for="underaktivitet">Hvilken type?</label>
+                    <select name="underaktivitet" id="underaktivitet">
+                        <option value="1">Vei</option>
+                        <option value="2">Terreng</option>
+                        <option value="3">Ute</option>
+                        <option value="4">Inne</option>
+                        <option value="5">Klassisk</option>
+                        <option value="6">Fristil</option>
+                        <option value="7">Fjellvandring</option>
+                        <option value="8">Topptur</option>
+                        <option value="9">Rulleski</option>
+                        <option value="10">Maksimal</option>
+                        <option value="11">Hypertrofi</option>
+                        <option value="12">Utholdende</option>
+                        <option value="13">Funksjonell</option>
+                    </select>
 
-            <label for="Totaltid">Sum treningstid</label>
-            <output name="Sum treningstid" id="Totaltid">0 minutter</output>
+                </div> <!-- Slutt på aktivitetsdetaljer -->
 
-            <!-- Puls og distanse -->
-            <label for="Snittpuls">Gjennomsnittspuls</label>
-            <input type="number" name="Snittpuls" id="Snittpuls">
+            </div> <!-- Slutt på trinn-okt -->
 
-            <label for="Makspuls">Makspuls</label>
-            <input type="number" name="Makspuls" id="Makspuls">
+            <div id="Intensitetsområde" hidden>
 
-            <label for="Vekt-paa-sekk">Vekt sekk/pulk</label>
-            <input type="number" name="Vekt sekk" id="Vekt-paa-sekk">
+                <h3>Intensitet</h3>
 
-            <label for="Kilometer">Distanse</label>
-            <input type="number" name="Kilometer" id="Kilometer" min="0" step="0.01">
+                <!-- Intensitet og tid -->
+                <label for="Sone-1">Sone 1 (minutter)</label>
+                <input type="number" name="Lett" id="Sone-1" min="0">
 
-            <!-- Dagsform og vær -->
-            <label for="Dagsform">Dagsform</label>
-            <select name="Dagsform" id="Dagsform">
-                <option value="1">Tip-top</option>
-                <option value="2">Normal</option>
-                <option value="3">Dårlig</option>
-                <option value="4">Ræva</option>
-            </select>
+                <label for="Sone-2">Sone 2 (minutter)</label>
+                <input type="number" name="Lett-Moderat" id="Sone-2" min="0">
 
-            <label for="Vaerforhold">Været</label>
-            <select name="Vaerforhold" id="Vaerforhold">
-                <option value="1">Sol</option>
-                <option value="2">Skyet opphold</option>
-                <option value="3">Regn</option>
-                <option value="4">Snø</option>
-                <option value="5">Sludd</option>
-            </select>
+                <label for="Sone-3">Sone 3 (minutter)</label>
+                <input type="number" name="Moderat" id="Sone-3" min="0">
 
-            <label for="Temperatur">Temperatur</label>
-            <input type="number" name="Temperatur" id="Temperatur">
+                <label for="Sone-4">Sone 4 (minutter)</label>
+                <input type="number" name="Hardt" id="Sone-4" min="0">
 
-            <!-- Kroppsvekt og notat -->
-            <label for="Kroppsvekt">Kroppsvekt</label>
-            <input type="number" name="Kroppsvekt" id="Kroppsvekt">
+                <label for="Sone-5">Sone 5 (minutter)</label>
+                <input type="number" name="Svært-Hardt" id="Sone-5" min="0">
 
-            <label for="Notat">Notat</label>
-            <textarea name="Notat" id="Notat"></textarea>
+                <label for="Utenfor-intensitet">Anaerobt (minutter)</label>
+                <input type="number" name="Utenfor-intensitet" id="Utenfor-intensitet" min="0">
 
-            <!-- Knapper -->
+                <label for="Totaltid">Sum treningstid</label>
+                <output name="Sum treningstid" id="Totaltid">0 minutter</output>
+
+            </div> <!-- Slutt på Intensitetsområde -->
+
+            <!-- Puls, vekt og distanse -->
+
+            <div id="Puls-vekt-og-distanse" hidden>
+
+                <h3>Puls, vekt og distanse</h3>
+
+                <label for="Puls-og-distanse">Puls og distanse?</label>
+
+                <label for="Puls-og-distanse">Snittpuls</label>
+                <input type="number" name="Snittpuls" id="Snittpuls">
+
+                <label for="Makspuls">Makspuls</label>
+                <input type="number" name="Makspuls" id="Makspuls">
+
+                <label for="Vekt-paa-sekk">Vekt sekk/pulk</label>
+                <input type="number" name="Vekt sekk" id="Vekt-paa-sekk">
+
+                <label for="Kilometer">Distanse</label>
+                <input type="number" name="Kilometer" id="Kilometer" min="0" step="0.01">
+
+            </div> <!-- Slutt på Puls-vekt-og-distanse -->
+
+            <div id="Tilleggsdata" hidden>
+
+                <!-- Dagsform og vær -->
+                <label for="Dagsform">Dagsform</label>
+                <select name="Dagsform" id="Dagsform">
+                    <option value="1">Tip-top</option>
+                    <option value="2">Normal</option>
+                    <option value="3">Dårlig</option>
+                    <option value="4">Ræva</option>
+                </select>
+
+                <label for="Vaerforhold">Været</label>
+                <select name="Vaerforhold" id="Vaerforhold">
+                    <option value="1">Sol</option>
+                    <option value="2">Skyet opphold</option>
+                    <option value="3">Regn</option>
+                    <option value="4">Snø</option>
+                    <option value="5">Sludd</option>
+                </select>
+
+                <label for="Temperatur">Temperatur</label>
+                <input type="number" name="Temperatur" id="Temperatur">
+
+                <!-- Kroppsvekt og notat -->
+                <label for="Kroppsvekt">Kroppsvekt</label>
+                <input type="number" name="Kroppsvekt" id="Kroppsvekt">
+
+                <label for="Notat">Notat</label>
+                <textarea name="Notat" id="Notat"></textarea>
+
+            </div> <!-- Slutt på Tilleggsdata -->
+
+            <!-- Knapper: submit håndteres av app.js. Varig lagring gjenstår. -->
+
             <div>
                 <button type="submit" class="submit" id="Lagre">Lagre økt</button>
             </div>
